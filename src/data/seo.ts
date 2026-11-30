@@ -4,6 +4,12 @@ import {
   OBRAS_EXPRESS_OFFICES,
 } from "./content";
 
+export const SITE_ORIGIN = "https://wctoiletrental.com";
+
+export function toAbsoluteUrl(path: string): string {
+  return new URL(path, SITE_ORIGIN).href;
+}
+
 export interface RouteSeoConfig {
   lang: Lang;
   htmlLang: string;
@@ -140,6 +146,9 @@ export function buildJsonLd(lang: Lang) {
 
 export function buildRouteHead(lang: Lang) {
   const seo = SEO_ROUTES[lang];
+  const canonicalUrl = toAbsoluteUrl(seo.path);
+  const ptUrl = toAbsoluteUrl("/");
+  const enUrl = toAbsoluteUrl("/en");
   return {
     meta: [
       { title: seo.title },
@@ -149,19 +158,19 @@ export function buildRouteHead(lang: Lang) {
       { property: "og:type", content: "website" },
       { property: "og:locale", content: seo.ogLocale },
       { property: "og:locale:alternate", content: seo.ogLocaleAlternate },
-      { property: "og:url", content: seo.path },
+      { property: "og:url", content: canonicalUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: seo.ogTitle },
       { name: "twitter:description", content: seo.ogDescription },
     ],
     links: [
-      { rel: "canonical", href: seo.path },
-      { rel: "alternate", hrefLang: "pt-MZ", href: "/" },
-      { rel: "alternate", hrefLang: "pt", href: "/" },
-      { rel: "alternate", hrefLang: "en-ZA", href: "/en" },
-      { rel: "alternate", hrefLang: "en-MZ", href: "/en" },
-      { rel: "alternate", hrefLang: "en", href: "/en" },
-      { rel: "alternate", hrefLang: "x-default", href: "/" },
+      { rel: "canonical", href: canonicalUrl },
+      { rel: "alternate", hrefLang: "pt-MZ", href: ptUrl },
+      { rel: "alternate", hrefLang: "pt", href: ptUrl },
+      { rel: "alternate", hrefLang: "en-ZA", href: enUrl },
+      { rel: "alternate", hrefLang: "en-MZ", href: enUrl },
+      { rel: "alternate", hrefLang: "en", href: enUrl },
+      { rel: "alternate", hrefLang: "x-default", href: ptUrl },
     ],
     scripts: [
       {

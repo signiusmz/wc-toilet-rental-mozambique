@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { sanitizeRedirectPath } from "@/lib/easyhost-types";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { redirect?: string } => {
     if (typeof search["redirect"] === "string") {
       return { redirect: sanitizeRedirectPath(search["redirect"], "/easyhost") };

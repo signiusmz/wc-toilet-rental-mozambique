@@ -8,6 +8,7 @@ import {
   getProductsByCategory,
 } from "./catalog";
 import { CORPORATE_EVENT_PRICES, MOZAMBIQUE_CITIES } from "./content";
+import { toAbsoluteUrl } from "./seo";
 
 export type EventPriceTier = "standard" | "super-vip";
 
@@ -87,13 +88,15 @@ export function getProductEventPrice(productId: string) {
 }
 
 function buildAlternateLinks(ptPath: string, enPath: string) {
+  const ptUrl = toAbsoluteUrl(ptPath);
+  const enUrl = toAbsoluteUrl(enPath);
   return [
-    { rel: "alternate", hrefLang: "pt-MZ", href: ptPath },
-    { rel: "alternate", hrefLang: "pt", href: ptPath },
-    { rel: "alternate", hrefLang: "en-ZA", href: enPath },
-    { rel: "alternate", hrefLang: "en-MZ", href: enPath },
-    { rel: "alternate", hrefLang: "en", href: enPath },
-    { rel: "alternate", hrefLang: "x-default", href: ptPath },
+    { rel: "alternate", hrefLang: "pt-MZ", href: ptUrl },
+    { rel: "alternate", hrefLang: "pt", href: ptUrl },
+    { rel: "alternate", hrefLang: "en-ZA", href: enUrl },
+    { rel: "alternate", hrefLang: "en-MZ", href: enUrl },
+    { rel: "alternate", hrefLang: "en", href: enUrl },
+    { rel: "alternate", hrefLang: "x-default", href: ptUrl },
   ];
 }
 
@@ -111,7 +114,9 @@ export function buildCategoryRouteHead(category: CategoryMeta, lang: Lang) {
   const ptPath = getCategoryPath(category, "pt");
   const enPath = getCategoryPath(category, "en");
   const currentPath = lang === "pt" ? ptPath : enPath;
+  const currentUrl = toAbsoluteUrl(currentPath);
   const homePath = lang === "pt" ? "/" : "/en";
+  const homeUrl = toAbsoluteUrl(homePath);
   const items = getProductsByCategory(category.id);
 
   const jsonLd = {
@@ -120,22 +125,22 @@ export function buildCategoryRouteHead(category: CategoryMeta, lang: Lang) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: lang === "pt" ? "Início" : "Home", item: homePath },
-          { "@type": "ListItem", position: 2, name: category.title[lang], item: currentPath },
+          { "@type": "ListItem", position: 1, name: lang === "pt" ? "Início" : "Home", item: homeUrl },
+          { "@type": "ListItem", position: 2, name: category.title[lang], item: currentUrl },
         ],
       },
       {
         "@type": "CollectionPage",
         name: category.title[lang],
         description: seo.seoDescription[lang],
-        url: currentPath,
+        url: currentUrl,
         mainEntity: {
           "@type": "ItemList",
           itemListElement: items.map((item, idx) => ({
             "@type": "ListItem",
             position: idx + 1,
             name: item.name[lang],
-            url: getProductPath(item, lang),
+            url: toAbsoluteUrl(getProductPath(item, lang)),
           })),
         },
       },
@@ -151,12 +156,12 @@ export function buildCategoryRouteHead(category: CategoryMeta, lang: Lang) {
       { property: "og:type", content: "website" },
       { property: "og:locale", content: lang === "pt" ? "pt_MZ" : "en_ZA" },
       { property: "og:locale:alternate", content: lang === "pt" ? "en_ZA" : "pt_MZ" },
-      { property: "og:url", content: currentPath },
+      { property: "og:url", content: currentUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: seo.seoTitle[lang] },
       { name: "twitter:description", content: seo.seoDescription[lang] },
     ],
-    links: [{ rel: "canonical", href: currentPath }, ...buildAlternateLinks(ptPath, enPath)],
+    links: [{ rel: "canonical", href: currentUrl }, ...buildAlternateLinks(ptPath, enPath)],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   };
 }
@@ -165,8 +170,11 @@ export function buildProductRouteHead(product: ProductItem, category: CategoryMe
   const ptPath = getProductPath(product, "pt");
   const enPath = getProductPath(product, "en");
   const currentPath = lang === "pt" ? ptPath : enPath;
+  const currentUrl = toAbsoluteUrl(currentPath);
   const homePath = lang === "pt" ? "/" : "/en";
+  const homeUrl = toAbsoluteUrl(homePath);
   const categoryPath = getCategoryPath(category, lang);
+  const categoryUrl = toAbsoluteUrl(categoryPath);
   const isPt = lang === "pt";
 
   const title = isPt
@@ -195,7 +203,7 @@ export function buildProductRouteHead(product: ProductItem, category: CategoryMe
       price: String(eventPrice.amountMT),
       priceCurrency: "MZN",
       availability: "https://schema.org/InStock",
-      url: currentPath,
+      url: currentUrl,
       description:
         eventPrice.id === "standard"
           ? isPt
@@ -213,9 +221,9 @@ export function buildProductRouteHead(product: ProductItem, category: CategoryMe
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: isPt ? "Início" : "Home", item: homePath },
-          { "@type": "ListItem", position: 2, name: category.title[lang], item: categoryPath },
-          { "@type": "ListItem", position: 3, name: product.name[lang], item: currentPath },
+          { "@type": "ListItem", position: 1, name: isPt ? "Início" : "Home", item: homeUrl },
+          { "@type": "ListItem", position: 2, name: category.title[lang], item: categoryUrl },
+          { "@type": "ListItem", position: 3, name: product.name[lang], item: currentUrl },
         ],
       },
       productSchema,
@@ -231,12 +239,12 @@ export function buildProductRouteHead(product: ProductItem, category: CategoryMe
       { property: "og:type", content: "product" },
       { property: "og:locale", content: isPt ? "pt_MZ" : "en_ZA" },
       { property: "og:locale:alternate", content: isPt ? "en_ZA" : "pt_MZ" },
-      { property: "og:url", content: currentPath },
+      { property: "og:url", content: currentUrl },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [{ rel: "canonical", href: currentPath }, ...buildAlternateLinks(ptPath, enPath)],
+    links: [{ rel: "canonical", href: currentUrl }, ...buildAlternateLinks(ptPath, enPath)],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   };
 }

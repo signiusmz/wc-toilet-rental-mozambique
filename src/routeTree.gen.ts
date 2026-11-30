@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedEasyhostRouteImport } from './routes/_authenticated/easyhost'
 import { Route as CategoriasSlugRouteImport } from './routes/categorias.$slug'
 import { Route as ProdutosSlugRouteImport } from './routes/produtos.$slug'
@@ -36,6 +37,11 @@ const AuthRoute = AuthRouteImport.update({
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedEasyhostRoute = AuthenticatedEasyhostRouteImport.update({
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/en': typeof EnRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/easyhost': typeof AuthenticatedEasyhostRoute
   '/categorias/$slug': typeof CategoriasSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/en': typeof EnRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/easyhost': typeof AuthenticatedEasyhostRoute
   '/categorias/$slug': typeof CategoriasSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
@@ -90,6 +98,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/en': typeof EnRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/easyhost': typeof AuthenticatedEasyhostRoute
   '/categorias/$slug': typeof CategoriasSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
@@ -102,6 +111,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/en'
+    | '/sitemap.xml'
     | '/easyhost'
     | '/categorias/$slug'
     | '/produtos/$slug'
@@ -112,6 +122,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/en'
+    | '/sitemap.xml'
     | '/easyhost'
     | '/categorias/$slug'
     | '/produtos/$slug'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/en'
+    | '/sitemap.xml'
     | '/_authenticated/easyhost'
     | '/categorias/$slug'
     | '/produtos/$slug'
@@ -135,6 +147,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   EnRoute: typeof EnRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CategoriasSlugRoute: typeof CategoriasSlugRoute
   ProdutosSlugRoute: typeof ProdutosSlugRoute
   EnCategoriesSlugRoute: typeof EnCategoriesSlugRoute
@@ -169,6 +182,13 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/easyhost': {
@@ -225,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   EnRoute: EnRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   CategoriasSlugRoute: CategoriasSlugRoute,
   ProdutosSlugRoute: ProdutosSlugRoute,
   EnCategoriesSlugRoute: EnCategoriesSlugRoute,

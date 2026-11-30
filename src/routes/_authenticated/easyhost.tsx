@@ -29,6 +29,7 @@ import { ContactsPanel } from "@/components/easyhost/ContactsPanel";
 import { WebhooksPanel } from "@/components/easyhost/WebhooksPanel";
 
 export const Route = createFileRoute("/_authenticated/easyhost")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Gestão Easyhost API | WC Toilet Rental Mozambique" },
