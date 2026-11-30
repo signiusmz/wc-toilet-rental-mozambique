@@ -25,9 +25,15 @@ export function Header({ lang }: HeaderProps) {
 
   return (
     <header className="relative z-40 border-b border-border bg-card">
-      <div className="wc-container flex h-20 items-center justify-between gap-4">
+      <div className="wc-container flex min-h-24 items-center justify-between gap-4 py-2.5 sm:py-3">
         <a href="#topo" className="flex shrink-0 items-center focus-visible:outline-hidden">
-          <img src={logo.url} alt="WC Toilet Rental Mozambique" width={1536} height={1024} className="h-16 w-auto" />
+          <img
+            src={logo.url}
+            alt="WC Toilet Rental Mozambique"
+            width={1455}
+            height={747}
+            className="h-16 w-auto sm:h-20 md:h-24"
+          />
         </a>
 
         <nav className="hidden items-center gap-5 xl:flex" aria-label={lang === "pt" ? "Navegação principal" : "Main navigation"}>

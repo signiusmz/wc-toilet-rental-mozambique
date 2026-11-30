@@ -109,8 +109,14 @@ export function ContactAndFaq({ lang }: ContactAndFaqProps) {
       <footer className="bg-navy pt-10 pb-20 text-navy-foreground sm:py-10">
         <div className="wc-container flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center sm:pr-48">
           <div>
-            <img src={logo.url} alt="WC Toilet Rental Mozambique" width={1536} height={1024} className="h-20 w-auto rounded-md bg-card p-1.5" />
-            <p className="mt-1 text-xs text-navy-foreground/75">{contact.footerCopy}</p>
+            <img
+              src={logo.url}
+              alt="WC Toilet Rental Mozambique"
+              width={1455}
+              height={747}
+              className="h-24 w-auto rounded-md bg-card px-3 py-2 sm:h-28"
+            />
+            <p className="mt-2.5 text-xs text-navy-foreground/75">{contact.footerCopy}</p>
           </div>
           <div className="flex items-center gap-3 text-xs">
             <Link
