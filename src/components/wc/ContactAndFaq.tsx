@@ -90,7 +90,7 @@ export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAn
               <AccordionItem
                 key={item.q}
                 value={`faq-${idx}`}
-                className="rounded-2xl border border-border bg-card px-5"
+                className="rounded-md border border-border bg-card px-5"
               >
                 <AccordionTrigger className="text-left font-display text-base font-semibold text-navy hover:no-underline">
                   {item.q}
@@ -122,7 +122,7 @@ export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAn
               {OBRAS_EXPRESS_OFFICES.map((office) => (
                 <div
                   key={office.id}
-                  className="rounded-2xl border border-border bg-card p-6 shadow-xs"
+                  className="rounded-md border border-border bg-card p-6 shadow-xs"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wider text-primary">
                     {office.role[lang]}
@@ -161,7 +161,7 @@ export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAn
                 handleSubmit("whatsapp");
               }}
               noValidate
-              className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7"
+              className="rounded-md border border-border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7"
             >
               <h3 className="font-display text-2xl font-bold text-navy">{contact.formTitle}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{contact.formNote}</p>
@@ -302,7 +302,7 @@ export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAn
                   type="button"
                   variant="outline"
                   size="lg"
-                  className="rounded-full"
+                  className="rounded-md"
                   onClick={() => handleSubmit("email")}
                 >
                   <Send className="h-4 w-4" />

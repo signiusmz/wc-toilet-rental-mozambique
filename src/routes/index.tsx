@@ -5,6 +5,8 @@ import { HeroSection } from "@/components/wc/HeroSection";
 import { ProductCatalog } from "@/components/wc/ProductCatalog";
 import { SectorsAndServices } from "@/components/wc/SectorsAndServices";
 import { ContactAndFaq } from "@/components/wc/ContactAndFaq";
+import { PricingSection } from "@/components/wc/PricingSection";
+import { MEDIA } from "@/data/catalog";
 import type { Lang } from "@/data/catalog";
 
 export const Route = createFileRoute("/")({
@@ -27,6 +29,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: MEDIA.heroPortable },
+      { name: "twitter:image", content: MEDIA.heroPortable },
     ],
   }),
   component: Index,
@@ -59,6 +63,7 @@ function Index() {
       <Header lang={lang} onLangChange={handleLangChange} />
       <main>
         <HeroSection lang={lang} />
+        <PricingSection lang={lang} />
         <ProductCatalog lang={lang} onSelectProduct={handleSelectProduct} />
         <SectorsAndServices lang={lang} />
         <ContactAndFaq

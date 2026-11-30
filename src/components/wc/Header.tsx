@@ -15,6 +15,7 @@ export function Header({ lang, onLangChange }: HeaderProps) {
 
   const navLinks = [
     { href: "#produtos", label: t.nav.products },
+    { href: "#precos", label: lang === "pt" ? "Preços" : "Prices" },
     { href: "#sectores", label: t.nav.sectors },
     { href: "#servicos", label: t.nav.services },
     { href: "#faq", label: t.nav.faq },
@@ -22,11 +23,11 @@ export function Header({ lang, onLangChange }: HeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur-md">
+    <header className="relative z-40 border-b border-border bg-card">
       <div className="wc-container flex h-20 items-center justify-between gap-4">
         <a href="#topo" className="flex items-center gap-3 focus-visible:outline-none">
           <span
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground"
             aria-hidden="true"
           >
             <svg viewBox="0 0 36 36" className="h-7 w-7 fill-none">
@@ -36,16 +37,16 @@ export function Header({ lang, onLangChange }: HeaderProps) {
             </svg>
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-base font-bold tracking-tight text-navy sm:text-lg">
+            <span className="block font-display text-sm font-bold text-navy sm:text-lg">
               WC Toilet Rental
             </span>
-            <span className="block text-xs font-medium text-primary">
-              Mozambique · {t.brandSub}
+            <span className="block text-xs font-medium text-muted-foreground">
+              Mozambique
             </span>
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navegação principal">
+        <nav className="hidden items-center gap-5 xl:flex" aria-label={lang === "pt" ? "Navegação principal" : "Main navigation"}>
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -59,57 +60,60 @@ export function Header({ lang, onLangChange }: HeaderProps) {
 
         <div className="flex items-center gap-2.5">
           <div
-            className="inline-flex items-center rounded-full border border-border bg-surface p-0.5 text-xs font-semibold"
+            className="inline-flex shrink-0 items-center rounded-sm border border-border bg-surface p-0.5 text-xs font-semibold"
             role="group"
             aria-label="Idioma / Language"
           >
-            <button
+            <Button
+              variant="ghost" size="sm"
               type="button"
               onClick={() => onLangChange("pt")}
               aria-pressed={lang === "pt"}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
+              className={`px-2 py-1 transition-colors ${
                 lang === "pt"
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               PT
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost" size="sm"
               type="button"
               onClick={() => onLangChange("en")}
               aria-pressed={lang === "en"}
-              className={`rounded-full px-2.5 py-1 transition-colors ${
+              className={`px-2 py-1 transition-colors ${
                 lang === "en"
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               EN
-            </button>
+            </Button>
           </div>
 
-          <Button asChild variant="highlight" size="default" className="hidden sm:inline-flex">
+          <Button asChild variant="default" size="default" className="hidden md:inline-flex">
             <a href="#contactos">
               <Phone className="h-4 w-4" />
               {t.nav.cta}
             </a>
           </Button>
 
-          <button
+          <Button
+            variant="outline" size="icon"
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
-            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            className="shrink-0 xl:hidden"
+            aria-label={lang === "pt" ? (menuOpen ? "Fechar menu" : "Abrir menu") : (menuOpen ? "Close menu" : "Open menu")}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          </Button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-border bg-card px-4 py-4 lg:hidden">
+        <div className="border-t border-border bg-card px-4 py-4 xl:hidden">
           <div className="flex flex-col gap-3">
             {navLinks.map((item) => (
               <a

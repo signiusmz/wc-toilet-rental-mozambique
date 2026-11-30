@@ -47,6 +47,36 @@ export const MOZAMBIQUE_CITIES = [
 
 export const WHATSAPP_NUMBER = "258842828600";
 
+export const CORPORATE_EVENT_PRICES = [
+  { id: "standard", amountMT: 7000, durationDays: 1, transportIncluded: true, transportCities: ["Maputo", "Matola"], cabins: 1 },
+  { id: "super-vip", amountMT: 45000, durationDays: null, transportIncluded: false, transportCities: [], cabins: 2 },
+] as const;
+
+export const CONSTRUCTION_PRICING = "quote-only" as const;
+
+export const PRICING_COPY = {
+  pt: {
+    eyebrow: "Aluguer para eventos corporativos",
+    heading: "Tabela de preços",
+    sub: "Sanitários portáteis e trailers para o seu próximo evento.",
+    equipment: "Equipamento", conditions: "Condições", price: "Preço",
+    standard: "Sanitário portátil", standardConditions: "Evento de 1 dia · transporte incluído para Maputo e Matola",
+    vip: "Super VIP / Trailer dupla", vipConditions: "Unidade dupla · condições de transporte e duração sob consulta",
+    construction: "Obras e projectos", constructionNote: "Aluguer, limpeza e manutenção sob orçamento, de acordo com a localização e duração.",
+    cta: "Pedir orçamento",
+  },
+  en: {
+    eyebrow: "Corporate event rentals",
+    heading: "Rental prices",
+    sub: "Portable toilets and trailers for your next event.",
+    equipment: "Equipment", conditions: "Terms", price: "Price",
+    standard: "Portable toilet", standardConditions: "1-day event · transport included to Maputo and Matola",
+    vip: "Super VIP / Double trailer", vipConditions: "Double unit · transport and duration on request",
+    construction: "Construction & projects", constructionNote: "Rental, cleaning and maintenance quoted according to location and duration.",
+    cta: "Request quote",
+  },
+} as const;
+
 export interface QuoteInput {
   name: string;
   phone: string;
@@ -138,9 +168,9 @@ export const COPY = {
     },
     hero: {
       eyebrow: "WC Toilet Rental Mozambique · Grupo Obras Express",
-      title: "Sanitários Portáteis e Móveis para Obras, Projectos e Eventos",
+      title: "WC Toilet Rental Mozambique",
       description:
-        "Aluguer de cabines portáteis, unidades SMART e trailers sanitários VIP em todo o Moçambique — com entrega, limpeza programada e gestão licenciada de resíduos.",
+        "Sanitários portáteis e trailers VIP para obras, projectos e eventos. Equipamento, transporte e assistência adaptados à sua operação.",
       primaryCta: "Ver Catálogo",
       secondaryCta: "Pedir Orçamento",
       slidePortable: "Cabines Portáteis",
@@ -148,11 +178,11 @@ export const COPY = {
       stats: [
         { value: "11", label: "Capitais provinciais cobertas" },
         { value: "24h", label: "Resposta comercial e técnica" },
-        { value: "100%", label: "Limpeza e químicos incluídos" },
+        { value: "VIP", label: "Trailers para eventos corporativos" },
       ],
     },
     catalog: {
-      heading: "Explore a Nossa Gama de Produtos",
+      heading: "Equipamentos para aluguer",
       sub: "Unidades portáteis, modulares SMART, trailers móveis e acessórios de higiene prontos para entrega imediata.",
       allLabel: "Todos os Produtos",
       viewExterior: "Exterior",
@@ -161,7 +191,7 @@ export const COPY = {
       sectorTags: { obras: "Obras", projectos: "Projectos", eventos: "Eventos" },
     },
     sectors: {
-      heading: "Soluções à Medida para Cada Operação",
+      heading: "Obras, projectos e eventos",
       sub: "Do estaleiro de construção civil ao festival com milhares de pessoas, dimensionamos o equipamento ideal para a sua necessidade.",
       items: [
         {
@@ -185,7 +215,7 @@ export const COPY = {
       ],
     },
     services: {
-      heading: "O Nosso Serviço de Aluguer Inclui",
+      heading: "Serviços disponíveis",
       steps: [
         {
           num: "01",
@@ -242,7 +272,7 @@ export const COPY = {
         },
         {
           q: "O aluguer inclui limpeza e químicos sanitários?",
-          a: "Sim. Os nossos contratos incluem limpeza programada, aspiração de resíduos, desinfecção, químicos de controlo de odores e reposição de consumíveis conforme a frequência acordada.",
+          a: "A limpeza e manutenção são definidas no orçamento conforme o plano contratado. Para obras e projectos, consulte a nossa equipa para escolher a frequência adequada.",
         },
         {
           q: "O que são as Unidades SMART?",
@@ -300,9 +330,9 @@ export const COPY = {
     },
     hero: {
       eyebrow: "WC Toilet Rental Mozambique · Obras Express Group",
-      title: "Portable & Mobile Sanitation for Construction, Projects & Events",
+      title: "WC Toilet Rental Mozambique",
       description:
-        "Rental of durable portable toilets, SMART modular units and VIP mobile restroom trailers across Mozambique — with delivery, scheduled servicing and licensed waste disposal.",
+        "Portable toilets and VIP trailers for construction, projects and events. Equipment, transport and support tailored to your operation.",
       primaryCta: "Explore Products",
       secondaryCta: "Request Quote",
       slidePortable: "Portable Cabins",
@@ -310,11 +340,11 @@ export const COPY = {
       stats: [
         { value: "11", label: "Mozambican cities covered" },
         { value: "24h", label: "Technical & quote response" },
-        { value: "100%", label: "Servicing & chemicals included" },
+        { value: "VIP", label: "Corporate event trailers" },
       ],
     },
     catalog: {
-      heading: "Explore Our Product Range",
+      heading: "Rental equipment",
       sub: "Portable cabins, SMART units, mobile trailers and sanitation accessories ready for rapid deployment.",
       allLabel: "All Products",
       viewExterior: "Exterior",
@@ -323,7 +353,7 @@ export const COPY = {
       sectorTags: { obras: "Construction", projectos: "Projects", eventos: "Events" },
     },
     sectors: {
-      heading: "Tailored Sanitation for Every Site & Event",
+      heading: "Construction, projects & events",
       sub: "From active construction sites to multi-day festivals and remote camps, we size and maintain the right fleet for your operation.",
       items: [
         {
@@ -347,7 +377,7 @@ export const COPY = {
       ],
     },
     services: {
-      heading: "What Our Rental Service Includes",
+      heading: "Available services",
       steps: [
         {
           num: "01",
@@ -404,7 +434,7 @@ export const COPY = {
         },
         {
           q: "Are cleaning and sanitation chemicals included?",
-          a: "Yes. Rental agreements include scheduled pump-out, disinfection, sanitation chemicals, odour control and consumable restocking on your chosen schedule.",
+          a: "Cleaning and maintenance are specified in your quote according to the chosen rental plan. For construction and projects, contact our team to agree on the servicing frequency.",
         },
         {
           q: "What are SMART Units?",

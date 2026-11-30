@@ -17,12 +17,12 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         highlight:
-          "bg-highlight text-highlight-foreground font-semibold shadow-sm hover:brightness-95 rounded-full",
+          "bg-highlight text-highlight-foreground font-semibold shadow-sm hover:brightness-95 rounded-md",
         heroOutline:
-          "border border-primary-foreground/45 bg-primary-foreground/10 text-primary-foreground backdrop-blur-xs hover:bg-primary-foreground/20 rounded-full",
-        navy: "bg-navy text-navy-foreground shadow-sm hover:bg-navy/90 rounded-full",
+          "border border-primary-foreground/45 bg-primary-foreground/10 text-primary-foreground backdrop-blur-xs hover:bg-primary-foreground/20 rounded-md",
+        navy: "bg-navy text-navy-foreground shadow-sm hover:bg-navy/90 rounded-md",
         whatsapp:
-          "bg-whatsapp text-whatsapp-foreground font-semibold shadow-md hover:brightness-95 rounded-full",
+          "bg-whatsapp text-whatsapp-foreground font-semibold shadow-md hover:brightness-95 rounded-md",
       },
       size: {
         default: "h-9 px-4 py-2",

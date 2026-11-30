@@ -29,7 +29,7 @@ function ProductCard({
   const imageUrl = showInside && product.altImage ? product.altImage : product.image;
 
   return (
-    <article className="wc-product-card flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
+    <article className="wc-product-card flex flex-col overflow-hidden rounded-md border border-border bg-card">
       <div className="relative flex aspect-[4/3] items-center justify-center bg-surface p-4">
         <img
           src={imageUrl}
@@ -38,14 +38,14 @@ function ProductCard({
           className="h-full w-full object-contain"
         />
         {product.altImage && (
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setShowInside((prev) => !prev)}
-            className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-card/95 px-3 py-1 text-xs font-semibold text-navy shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm border border-border bg-card/95 px-3 py-1 text-xs font-semibold text-navy shadow-sm transition-colors hover:bg-primary hover:text-primary-foreground"
           >
             <Eye className="h-3.5 w-3.5" />
             {showInside ? t.viewExterior : t.viewInterior}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -54,7 +54,7 @@ function ProductCard({
           {product.sectors.map((sec) => (
             <span
               key={sec}
-              className="rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground"
+              className="rounded-sm bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-secondary-foreground"
             >
               {t.sectorTags[sec]}
             </span>
@@ -79,7 +79,7 @@ function ProductCard({
           <Button
             type="button"
             variant="default"
-            className="w-full rounded-full"
+            className="w-full rounded-sm"
             onClick={() => onSelectProduct(product.name[lang])}
           >
             {t.quoteBtn}
@@ -103,7 +103,7 @@ export function ProductCatalog({ lang, onSelectProduct }: ProductCatalogProps) {
   return (
     <section id="produtos" className="bg-background py-16 sm:py-24">
       <div className="wc-container">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
             {t.heading}
           </h2>
@@ -114,17 +114,17 @@ export function ProductCatalog({ lang, onSelectProduct }: ProductCatalogProps) {
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
-              <button
+              <Button variant="ghost"
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(isActive ? "all" : cat.id)}
-                className={`group flex flex-col items-center rounded-2xl border p-6 text-center transition-all ${
+                className={`group flex h-auto flex-col items-start justify-start whitespace-normal rounded-md border p-4 text-left transition-colors ${
                   isActive
-                    ? "border-primary bg-secondary/70 shadow-md"
+                    ? "border-primary bg-secondary/70"
                     : "border-border bg-card hover:border-primary/60"
                 }`}
               >
-                <div className="wc-category-ring flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-4 border-primary bg-card p-3 transition-transform group-hover:scale-105">
+                <div className="flex h-28 w-full items-center justify-center overflow-hidden bg-surface p-3">
                   <img
                     src={cat.image}
                     alt={cat.title[lang]}
@@ -138,36 +138,36 @@ export function ProductCatalog({ lang, onSelectProduct }: ProductCatalogProps) {
                     <li key={b}>• {b}</li>
                   ))}
                 </ul>
-              </button>
+              </Button>
             );
           })}
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
-          <button
+        <div className="mt-12 flex flex-wrap items-center justify-start gap-2">
+          <Button variant="ghost"
             type="button"
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+            className={`rounded-sm px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
               selectedCategory === "all"
                 ? "bg-navy text-navy-foreground"
                 : "border border-border bg-card text-foreground hover:bg-surface"
             }`}
           >
             {t.allLabel} ({PRODUCTS.length})
-          </button>
+          </Button>
           {CATEGORIES.map((cat) => (
-            <button
+            <Button variant="ghost"
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`rounded-sm px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                 selectedCategory === cat.id
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-card text-foreground hover:bg-surface"
               }`}
             >
               {cat.title[lang]}
-            </button>
+            </Button>
           ))}
         </div>
 
