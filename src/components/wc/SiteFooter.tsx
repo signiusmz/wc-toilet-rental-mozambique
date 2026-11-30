@@ -76,6 +76,13 @@ export function SiteFooter({ lang, langTarget = { kind: "home" } }: SiteFooterPr
                 </Link>
               </>
             )}
+            <span className="text-navy-foreground/40">|</span>
+            <Link
+              to="/easyhost"
+              className="font-medium text-navy-foreground/70 hover:text-navy-foreground"
+            >
+              Easyhost
+            </Link>
           </div>
         </div>
       </footer>

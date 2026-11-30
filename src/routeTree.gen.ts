@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as AuthenticatedEasyhostRouteImport } from './routes/_authenticated/easyhost'
 import { Route as CategoriasSlugRouteImport } from './routes/categorias.$slug'
 import { Route as ProdutosSlugRouteImport } from './routes/produtos.$slug'
 import { Route as EnCategoriesSlugRouteImport } from './routes/en_.categories.$slug'
@@ -21,10 +24,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedEasyhostRoute = AuthenticatedEasyhostRouteImport.update({
+  id: '/easyhost',
+  path: '/easyhost',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const CategoriasSlugRoute = CategoriasSlugRouteImport.update({
   id: '/categorias/$slug',
@@ -49,7 +66,9 @@ const EnProductsSlugRoute = EnProductsSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/en': typeof EnRoute
+  '/easyhost': typeof AuthenticatedEasyhostRoute
   '/categorias/$slug': typeof CategoriasSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
   '/en/categories/$slug': typeof EnCategoriesSlugRoute
@@ -57,7 +76,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/en': typeof EnRoute
+  '/easyhost': typeof AuthenticatedEasyhostRoute
   '/categorias/$slug': typeof CategoriasSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
   '/en/categories/$slug': typeof EnCategoriesSlugRoute
@@ -66,7 +87,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/en': typeof EnRoute
+  '/_authenticated/easyhost': typeof AuthenticatedEasyhostRoute
   '/categorias/$slug': typeof CategoriasSlugRoute
   '/produtos/$slug': typeof ProdutosSlugRoute
   '/en_/categories/$slug': typeof EnCategoriesSlugRoute
@@ -76,7 +100,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/en'
+    | '/easyhost'
     | '/categorias/$slug'
     | '/produtos/$slug'
     | '/en/categories/$slug'
@@ -84,7 +110,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/en'
+    | '/easyhost'
     | '/categorias/$slug'
     | '/produtos/$slug'
     | '/en/categories/$slug'
@@ -92,7 +120,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/en'
+    | '/_authenticated/easyhost'
     | '/categorias/$slug'
     | '/produtos/$slug'
     | '/en_/categories/$slug'
@@ -101,6 +132,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   EnRoute: typeof EnRoute
   CategoriasSlugRoute: typeof CategoriasSlugRoute
   ProdutosSlugRoute: typeof ProdutosSlugRoute
@@ -117,12 +150,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en': {
       id: '/en'
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/easyhost': {
+      id: '/_authenticated/easyhost'
+      path: '/easyhost'
+      fullPath: '/easyhost'
+      preLoaderRoute: typeof AuthenticatedEasyhostRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/categorias/$slug': {
       id: '/categorias/$slug'
@@ -155,8 +209,21 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEasyhostRoute: typeof AuthenticatedEasyhostRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEasyhostRoute: AuthenticatedEasyhostRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   EnRoute: EnRoute,
   CategoriasSlugRoute: CategoriasSlugRoute,
   ProdutosSlugRoute: ProdutosSlugRoute,
