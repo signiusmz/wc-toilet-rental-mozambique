@@ -1,78 +1,25 @@
-import { useEffect, useState } from "react";
-import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
-import { toast } from "sonner";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { PRODUCTS, type Lang, type SectorId } from "@/data/catalog";
+import type { Lang } from "@/data/catalog";
 import {
-  buildWhatsAppQuoteUrl,
   COPY,
-  MOZAMBIQUE_CITIES,
   OBRAS_EXPRESS_OFFICES,
-  validateQuoteInput,
   WHATSAPP_NUMBER,
-  type QuoteInput,
 } from "@/data/content";
 
 interface ContactAndFaqProps {
   lang: Lang;
   onLangChange: (lang: Lang) => void;
-  selectedProduct: string;
 }
 
-export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAndFaqProps) {
+export function ContactAndFaq({ lang, onLangChange }: ContactAndFaqProps) {
   const faq = COPY[lang].faq;
   const contact = COPY[lang].contact;
-  const sectorTags = COPY[lang].catalog.sectorTags;
-  const defaultProduct = PRODUCTS[0]?.name[lang] ?? "Smart Flush";
-
-  const [form, setForm] = useState<QuoteInput>({
-    name: "",
-    phone: "",
-    email: "",
-    sector: "obras",
-    city: "Maputo",
-    product: selectedProduct || defaultProduct,
-    quantity: "2",
-    days: "30",
-    notes: "",
-  });
-  const [errors, setErrors] = useState<Partial<Record<keyof QuoteInput, string>>>({});
-
-  useEffect(() => {
-    if (selectedProduct) {
-      setForm((prev) => ({ ...prev, product: selectedProduct }));
-    }
-  }, [selectedProduct]);
-
-  function handleSubmit(channel: "whatsapp" | "email") {
-    const check = validateQuoteInput(form, lang);
-    setErrors(check.errors);
-    if (!check.valid) return;
-
-    if (channel === "whatsapp") {
-      const url = buildWhatsAppQuoteUrl(form, lang);
-      toast.success(contact.successToast);
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-
-    const subject = encodeURIComponent(
-      `WC Toilet Rental Mozambique — ${form.product} (${form.city})`,
-    );
-    const body = encodeURIComponent(
-      `${form.name}\n${form.phone}\n${form.email}\n${form.sector} | ${form.city}\n${form.product} x ${form.quantity} (${form.days}d)\n${form.notes}`,
-    );
-    window.location.href = `mailto:info@obrasexpress.com?subject=${subject}&body=${body}`;
-  }
 
   return (
     <>
@@ -113,12 +60,12 @@ export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAn
             <p className="mt-3 text-base text-muted-foreground">{contact.sub}</p>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-5">
-              <h3 className="font-display text-xl font-bold text-navy">
-                {contact.officesHeading}
-              </h3>
+          <div className="mx-auto mt-12 max-w-4xl">
+            <h3 className="font-display text-xl font-bold text-navy">
+              {contact.officesHeading}
+            </h3>
 
+            <div className="mt-5 grid gap-6 md:grid-cols-2">
               {OBRAS_EXPRESS_OFFICES.map((office) => (
                 <div
                   key={office.id}
@@ -154,162 +101,6 @@ export function ContactAndFaq({ lang, onLangChange, selectedProduct }: ContactAn
                 </div>
               ))}
             </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                handleSubmit("whatsapp");
-              }}
-              noValidate
-              className="rounded-md border border-border bg-card p-6 shadow-sm sm:p-8 lg:col-span-7"
-            >
-              <h3 className="font-display text-2xl font-bold text-navy">{contact.formTitle}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{contact.formNote}</p>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <Label htmlFor="q-name">{contact.fields.name}</Label>
-                  <Input
-                    id="q-name"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder={contact.fields.namePh}
-                    className="mt-1.5"
-                  />
-                  {errors.name && <p className="mt-1 text-xs text-destructive">{errors.name}</p>}
-                </div>
-
-                <div>
-                  <Label htmlFor="q-phone">{contact.fields.phone}</Label>
-                  <Input
-                    id="q-phone"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder={contact.fields.phonePh}
-                    className="mt-1.5"
-                  />
-                  {errors.phone && <p className="mt-1 text-xs text-destructive">{errors.phone}</p>}
-                </div>
-
-                <div>
-                  <Label htmlFor="q-email">{contact.fields.email}</Label>
-                  <Input
-                    id="q-email"
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder={contact.fields.emailPh}
-                    className="mt-1.5"
-                  />
-                  {errors.email && <p className="mt-1 text-xs text-destructive">{errors.email}</p>}
-                </div>
-
-                <div>
-                  <Label htmlFor="q-sector">{contact.fields.sector}</Label>
-                  <select
-                    id="q-sector"
-                    value={form.sector}
-                    onChange={(e) => setForm({ ...form, sector: e.target.value as SectorId })}
-                    className="mt-1.5 flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-                  >
-                    <option value="obras">{sectorTags.obras}</option>
-                    <option value="projectos">{sectorTags.projectos}</option>
-                    <option value="eventos">{sectorTags.eventos}</option>
-                  </select>
-                </div>
-
-                <div>
-                  <Label htmlFor="q-city">{contact.fields.city}</Label>
-                  <select
-                    id="q-city"
-                    value={form.city}
-                    onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="mt-1.5 flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-                  >
-                    {MOZAMBIQUE_CITIES.map((city) => (
-                      <option key={city} value={city}>
-                        {city}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <Label htmlFor="q-product">{contact.fields.product}</Label>
-                  <select
-                    id="q-product"
-                    value={form.product}
-                    onChange={(e) => setForm({ ...form, product: e.target.value })}
-                    className="mt-1.5 flex h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-                  >
-                    {PRODUCTS.map((p) => (
-                      <option key={p.id} value={p.name[lang]}>
-                        {p.name[lang]}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <Label htmlFor="q-qty">{contact.fields.quantity}</Label>
-                  <Input
-                    id="q-qty"
-                    type="number"
-                    min={1}
-                    max={500}
-                    value={form.quantity}
-                    onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-                    className="mt-1.5"
-                  />
-                  {errors.quantity && (
-                    <p className="mt-1 text-xs text-destructive">{errors.quantity}</p>
-                  )}
-                </div>
-
-                <div>
-                  <Label htmlFor="q-days">{contact.fields.days}</Label>
-                  <Input
-                    id="q-days"
-                    type="number"
-                    min={1}
-                    max={3650}
-                    value={form.days}
-                    onChange={(e) => setForm({ ...form, days: e.target.value })}
-                    className="mt-1.5"
-                  />
-                  {errors.days && <p className="mt-1 text-xs text-destructive">{errors.days}</p>}
-                </div>
-              </div>
-
-              <div className="mt-4">
-                <Label htmlFor="q-notes">{contact.fields.notes}</Label>
-                <Textarea
-                  id="q-notes"
-                  rows={3}
-                  value={form.notes}
-                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  placeholder={contact.fields.notesPh}
-                  className="mt-1.5"
-                />
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button type="submit" variant="whatsapp" size="lg">
-                  <MessageCircle className="h-4 w-4" />
-                  {contact.submitWhatsapp}
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="lg"
-                  className="rounded-md"
-                  onClick={() => handleSubmit("email")}
-                >
-                  <Send className="h-4 w-4" />
-                  {contact.submitEmail}
-                </Button>
-              </div>
-            </form>
           </div>
         </div>
       </section>

@@ -38,7 +38,6 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [lang, setLang] = useState<Lang>("pt");
-  const [selectedProduct, setSelectedProduct] = useState("");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("wc-rental-lang");
@@ -53,24 +52,15 @@ function Index() {
     document.documentElement.lang = next;
   }
 
-  function handleSelectProduct(productName: string) {
-    setSelectedProduct(productName);
-    document.getElementById("contactos")?.scrollIntoView({ behavior: "smooth" });
-  }
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header lang={lang} onLangChange={handleLangChange} />
       <main>
         <HeroSection lang={lang} />
         <PricingSection lang={lang} />
-        <ProductCatalog lang={lang} onSelectProduct={handleSelectProduct} />
+        <ProductCatalog lang={lang} />
         <SectorsAndServices lang={lang} />
-        <ContactAndFaq
-          lang={lang}
-          onLangChange={handleLangChange}
-          selectedProduct={selectedProduct}
-        />
+        <ContactAndFaq lang={lang} onLangChange={handleLangChange} />
       </main>
     </div>
   );

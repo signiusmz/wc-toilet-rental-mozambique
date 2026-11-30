@@ -77,81 +77,11 @@ export const PRICING_COPY = {
   },
 } as const;
 
-export interface QuoteInput {
-  name: string;
-  phone: string;
-  email: string;
-  sector: SectorId;
-  city: string;
-  product: string;
-  quantity: string;
-  days: string;
-  notes: string;
-}
-
-export interface QuoteValidationResult {
-  valid: boolean;
-  errors: Partial<Record<keyof QuoteInput, string>>;
-}
-
-export function validateQuoteInput(input: QuoteInput, lang: Lang): QuoteValidationResult {
-  const errors: Partial<Record<keyof QuoteInput, string>> = {};
-  const pt = lang === "pt";
-
-  if (!input.name.trim()) {
-    errors.name = pt ? "Indique o seu nome ou empresa." : "Please enter your name or company.";
-  }
-  if (!input.phone.trim() || input.phone.replace(/\D/g, "").length < 7) {
-    errors.phone = pt ? "Indique um número de telefone válido." : "Please enter a valid phone number.";
-  }
-  if (input.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) {
-    errors.email = pt ? "Formato de email inválido." : "Invalid email address.";
-  }
-  const qty = Number(input.quantity);
-  if (!input.quantity.trim() || !Number.isInteger(qty) || qty < 1 || qty > 500) {
-    errors.quantity = pt
-      ? "Indique entre 1 e 500 unidades."
-      : "Enter a whole number between 1 and 500 units.";
-  }
-  const duration = Number(input.days);
-  if (!input.days.trim() || !Number.isInteger(duration) || duration < 1 || duration > 3650) {
-    errors.days = pt
-      ? "Indique uma duração válida (1 a 3650 dias)."
-      : "Enter a valid duration (1 to 3650 days).";
-  }
-
-  return { valid: Object.keys(errors).length === 0, errors };
-}
-
-export function buildWhatsAppQuoteUrl(input: QuoteInput, lang: Lang): string {
-  const lines =
+export function buildProductWhatsAppUrl(productName: string, lang: Lang): string {
+  const message =
     lang === "pt"
-      ? [
-          "Olá WC Toilet Rental Mozambique! Gostaria de pedir um orçamento:",
-          `• Nome/Empresa: ${input.name.trim()}`,
-          `• Telefone: ${input.phone.trim()}`,
-          input.email.trim() ? `• Email: ${input.email.trim()}` : null,
-          `• Finalidade: ${input.sector.toUpperCase()}`,
-          `• Cidade: ${input.city}`,
-          `• Equipamento: ${input.product}`,
-          `• Quantidade: ${input.quantity} unidade(s)`,
-          `• Duração estimada: ${input.days} dia(s)`,
-          input.notes.trim() ? `• Notas: ${input.notes.trim()}` : null,
-        ]
-      : [
-          "Hello WC Toilet Rental Mozambique! I would like to request a quote:",
-          `• Name/Company: ${input.name.trim()}`,
-          `• Phone: ${input.phone.trim()}`,
-          input.email.trim() ? `• Email: ${input.email.trim()}` : null,
-          `• Sector: ${input.sector.toUpperCase()}`,
-          `• City: ${input.city}`,
-          `• Equipment: ${input.product}`,
-          `• Quantity: ${input.quantity} unit(s)`,
-          `• Estimated duration: ${input.days} day(s)`,
-          input.notes.trim() ? `• Notes: ${input.notes.trim()}` : null,
-        ];
-
-  const message = lines.filter(Boolean).join("\n");
+      ? `Olá WC Toilet Rental Mozambique! Gostaria de pedir um orçamento para: ${productName}.`
+      : `Hello WC Toilet Rental Mozambique! I would like to request a quote for: ${productName}.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
@@ -284,33 +214,13 @@ export const COPY = {
         },
         {
           q: "Como posso receber um orçamento rápido?",
-          a: "Preencha o formulário abaixo, ligue para +258 84 2828 600 ou envie mensagem directa no WhatsApp com a cidade, número de unidades e duração pretendida.",
+          a: "Ligue para +258 84 2828 600, envie email para info@obrasexpress.com ou mande mensagem directa no WhatsApp com a cidade, número de unidades e duração pretendida.",
         },
       ],
     },
     contact: {
       heading: "Contactos e Endereços Oficiais",
       sub: "Equipa comercial e técnica da WC Toilet Rental Mozambique / Obras Express. Respondemos em até 24 horas úteis.",
-      formTitle: "Pedir Orçamento Gratuito",
-      formNote: "O pedido abre directamente no WhatsApp com todos os dados preenchidos para resposta imediata.",
-      fields: {
-        name: "Nome ou Empresa *",
-        namePh: "Ex.: Construtora Moçambique Lda",
-        phone: "Telefone / WhatsApp *",
-        phonePh: "+258 84 000 0000",
-        email: "Email (opcional)",
-        emailPh: "nome@empresa.co.mz",
-        sector: "Finalidade *",
-        city: "Cidade / Localização *",
-        product: "Equipamento pretendido *",
-        quantity: "N.º de Unidades *",
-        days: "Duração (dias) *",
-        notes: "Detalhes adicionais",
-        notesPh: "Datas previstas, local exacto da obra ou evento, frequência de limpeza...",
-      },
-      submitWhatsapp: "Enviar Pedido via WhatsApp",
-      submitEmail: "Enviar por Email",
-      successToast: "Pedido pronto! Abrimos o WhatsApp com os detalhes do seu orçamento.",
       officesHeading: "Todos os Endereços Obras Express",
       callLabel: "Ligar",
       emailLabel: "Email",
@@ -446,33 +356,13 @@ export const COPY = {
         },
         {
           q: "How can I get a fast quote?",
-          a: "Complete the quote form below, call +258 84 2828 600 or message us directly on WhatsApp with your location, unit count and rental period.",
+          a: "Call +258 84 2828 600, email info@obrasexpress.com or message us directly on WhatsApp with your location, unit count and rental period.",
         },
       ],
     },
     contact: {
       heading: "Official Contacts & Office Addresses",
       sub: "WC Toilet Rental Mozambique / Obras Express commercial & technical team. We respond within 24 business hours.",
-      formTitle: "Request a Free Quote",
-      formNote: "Submitting opens WhatsApp pre-filled with your details for immediate handling, or send by email.",
-      fields: {
-        name: "Name or Company *",
-        namePh: "e.g. Mozambique Builders Ltd",
-        phone: "Phone / WhatsApp *",
-        phonePh: "+258 84 000 0000",
-        email: "Email (optional)",
-        emailPh: "name@company.co.mz",
-        sector: "Application *",
-        city: "City / Location *",
-        product: "Preferred Equipment *",
-        quantity: "Number of Units *",
-        days: "Duration (days) *",
-        notes: "Additional details",
-        notesPh: "Target dates, exact worksite or venue address, servicing frequency...",
-      },
-      submitWhatsapp: "Send Quote via WhatsApp",
-      submitEmail: "Send by Email",
-      successToast: "Quote ready! Opening WhatsApp with your project details.",
       officesHeading: "All Obras Express Addresses",
       callLabel: "Call",
       emailLabel: "Email",

@@ -8,21 +8,18 @@ import {
   type Lang,
   type ProductItem,
 } from "@/data/catalog";
-import { COPY } from "@/data/content";
+import { buildProductWhatsAppUrl, COPY } from "@/data/content";
 
 interface ProductCatalogProps {
   lang: Lang;
-  onSelectProduct: (productName: string) => void;
 }
 
 function ProductCard({
   product,
   lang,
-  onSelectProduct,
 }: {
   product: ProductItem;
   lang: Lang;
-  onSelectProduct: (name: string) => void;
 }) {
   const [showInside, setShowInside] = useState(false);
   const t = COPY[lang].catalog;
@@ -76,14 +73,15 @@ function ProductCard({
         </ul>
 
         <div className="mt-5 pt-3">
-          <Button
-            type="button"
-            variant="default"
-            className="w-full rounded-sm"
-            onClick={() => onSelectProduct(product.name[lang])}
-          >
-            {t.quoteBtn}
-            <ArrowRight className="h-4 w-4" />
+          <Button asChild variant="default" className="w-full rounded-sm">
+            <a
+              href={buildProductWhatsAppUrl(product.name[lang], lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.quoteBtn}
+              <ArrowRight className="h-4 w-4" />
+            </a>
           </Button>
         </div>
       </div>
@@ -91,7 +89,7 @@ function ProductCard({
   );
 }
 
-export function ProductCatalog({ lang, onSelectProduct }: ProductCatalogProps) {
+export function ProductCatalog({ lang }: ProductCatalogProps) {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | "all">("all");
   const t = COPY[lang].catalog;
 
@@ -177,7 +175,6 @@ export function ProductCatalog({ lang, onSelectProduct }: ProductCatalogProps) {
               key={product.id}
               product={product}
               lang={lang}
-              onSelectProduct={onSelectProduct}
             />
           ))}
         </div>
