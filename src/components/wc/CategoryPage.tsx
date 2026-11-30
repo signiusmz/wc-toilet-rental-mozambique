@@ -55,11 +55,6 @@ export function CategoryPage({ category, lang }: CategoryPageProps) {
                       <ArrowRight className="h-4 w-4" />
                     </a>
                   </Button>
-                  <Button asChild variant="outline">
-                    <a href={isPt ? "/#precos" : "/en#precos"}>
-                      {isPt ? "Ver tabela de preços" : "View rental prices"}
-                    </a>
-                  </Button>
                 </div>
               </div>
               <div className="flex aspect-[4/3] items-center justify-center rounded-md border border-border bg-card p-6">

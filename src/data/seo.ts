@@ -1,6 +1,5 @@
 import { CATEGORIES, type Lang } from "./catalog";
 import {
-  CORPORATE_EVENT_PRICES,
   MOZAMBIQUE_CITIES,
   OBRAS_EXPRESS_OFFICES,
 } from "./content";
@@ -50,8 +49,6 @@ export function buildJsonLd(lang: Lang) {
   const isPt = lang === "pt";
   const maputo = OBRAS_EXPRESS_OFFICES.find((o) => o.id === "maputo");
   const sandton = OBRAS_EXPRESS_OFFICES.find((o) => o.id === "sandton");
-  const standardEvent = CORPORATE_EVENT_PRICES.find((p) => p.id === "standard");
-  const vipEvent = CORPORATE_EVENT_PRICES.find((p) => p.id === "super-vip");
 
   const areaServed = [
     { "@type": "Country", name: "Mozambique" },
@@ -92,30 +89,7 @@ export function buildJsonLd(lang: Lang) {
     },
   ].filter(Boolean);
 
-  const offers = [
-    standardEvent && {
-      "@type": "Offer",
-      name: isPt
-        ? "Sanitário portátil para evento corporativo (1 dia)"
-        : "Portable toilet hire for corporate event (1 day)",
-      description: isPt
-        ? "Evento de 1 dia com transporte incluído para Maputo e Matola."
-        : "1-day corporate event with transport included to Maputo and Matola.",
-      price: String(standardEvent.amountMT),
-      priceCurrency: "MZN",
-    },
-    vipEvent && {
-      "@type": "Offer",
-      name: isPt
-        ? "Trailer dupla Super VIP para eventos corporativos"
-        : "Double Super VIP restroom trailer for corporate events",
-      description: isPt
-        ? "Unidade dupla para eventos corporativos; transporte e duração sob consulta."
-        : "Double unit for corporate events; transport and duration on request.",
-      price: String(vipEvent.amountMT),
-      priceCurrency: "MZN",
-    },
-  ].filter(Boolean);
+  const offers: unknown[] = [];
 
   return {
     "@context": "https://schema.org",

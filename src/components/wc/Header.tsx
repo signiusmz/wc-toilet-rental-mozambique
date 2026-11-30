@@ -21,7 +21,6 @@ export function Header({ lang, langTarget = { kind: "home" }, isSubpage = false 
 
   const navLinks = [
     { href: `${sectionPrefix}#produtos`, label: t.nav.products },
-    { href: `${sectionPrefix}#precos`, label: lang === "pt" ? "Preços" : "Prices" },
     { href: `${sectionPrefix}#sectores`, label: t.nav.sectors },
     { href: `${sectionPrefix}#servicos`, label: t.nav.services },
     { href: `${sectionPrefix}#faq`, label: t.nav.faq },

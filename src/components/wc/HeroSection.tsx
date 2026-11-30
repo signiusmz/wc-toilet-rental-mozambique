@@ -21,7 +21,6 @@ export function HeroSection({ lang }: { lang: Lang }) {
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">{t.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg"><a href="#produtos">{t.primaryCta}<ArrowRight /></a></Button>
-            <Button asChild variant="outline" size="lg"><a href="#precos">{lang === "pt" ? "Ver preços de eventos" : "View event prices"}</a></Button>
           </div>
         </div>
         <img

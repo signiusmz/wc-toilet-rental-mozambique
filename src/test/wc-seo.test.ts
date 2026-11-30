@@ -52,8 +52,7 @@ describe("Bilingual SEO for Mozambique & South Africa", () => {
     expect(serialized).toContain("Sandton");
     expect(serialized).toContain("Mozambique");
     expect(serialized).toContain("South Africa");
-    expect(serialized).toContain('"price":"7000"');
-    expect(serialized).toContain('"price":"45000"');
+    expect(serialized).not.toContain('"price"');
   });
 
   it("generates unique bilingual SEO metadata, canonicals and hreflang links for every category and product", () => {
@@ -104,7 +103,7 @@ describe("Bilingual SEO for Mozambique & South Africa", () => {
     const flushLd = buildProductRouteHead(smartFlush, CATEGORIES[0]!, "en").scripts[0]?.children ?? "";
 
     expect(nonFlushLd).not.toContain('"price"');
-    expect(vipLd).toContain('"price":"45000"');
-    expect(flushLd).toContain('"price":"7000"');
+    expect(vipLd).not.toContain('"price"');
+    expect(flushLd).not.toContain('"price"');
   });
 });

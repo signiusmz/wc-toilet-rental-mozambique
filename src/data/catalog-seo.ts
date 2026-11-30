@@ -29,8 +29,8 @@ export const CATEGORY_SEO_COPY: Record<
       en: "Hire Smart Flush, Non-Flush, V.I.P. portable toilets and 3-station urinals for construction sites, projects and corporate events across Mozambique and South Africa.",
     },
     intro: {
-      pt: "Cabines sanitárias portáteis em polietileno de alta resistência para estaleiros de construção, projectos industriais e eventos corporativos em Moçambique e África do Sul. Para eventos corporativos de 1 dia em Maputo e Matola, o aluguer inicia nos 7.000 MT com transporte incluído; obras e projectos são orçamentados conforme duração e plano de limpeza.",
-      en: "Heavy-duty polyethylene portable toilets built for construction sites, industrial projects and corporate events across Mozambique and South Africa. One-day corporate event hire starts at 7,000 MT with transport included to Maputo and Matola; construction and project rentals are quoted to site requirements.",
+      pt: "Cabines sanitárias portáteis em polietileno de alta resistência para estaleiros de construção, projectos industriais e eventos corporativos em Moçambique e África do Sul. Preços sob pedido, conforme duração, localização e plano de limpeza.",
+      en: "Heavy-duty polyethylene portable toilets built for construction sites, industrial projects and corporate events across Mozambique and South Africa. Prices on request, based on duration, location and servicing plan.",
     },
   },
   smart: {
@@ -57,8 +57,8 @@ export const CATEGORY_SEO_COPY: Record<
       en: "Mobile toilet trailers, double Super VIP restroom trailers, mobile kitchens and custom-built trailers for corporate events and projects in Mozambique and South Africa.",
     },
     intro: {
-      pt: "Unidades sanitárias e utilitárias montadas sobre atrelado rodoviário para eventos corporativos, galas, estradas e projectos itinerantes. O trailer dupla Super VIP para eventos corporativos tem tarifa de 45.000 MT; obras, estradas e reboques à medida seguem sob orçamento.",
-      en: "Road-ready mobile sanitation and utility trailers for corporate events, galas, roadworks and remote sites. Double Super VIP trailers for corporate events are 45,000 MT; construction, roadworks and custom trailer configurations are quoted on request.",
+      pt: "Unidades sanitárias e utilitárias montadas sobre atrelado rodoviário para eventos corporativos, galas, estradas e projectos itinerantes. Preços sob pedido.",
+      en: "Road-ready mobile sanitation and utility trailers for corporate events, galas, roadworks and remote sites. Prices on request.",
     },
   },
   accessories: {
@@ -78,9 +78,6 @@ export const CATEGORY_SEO_COPY: Record<
 };
 
 export const PRODUCT_EVENT_PRICE_TIER: Partial<Record<string, EventPriceTier>> = {
-  "smart-flush": "standard",
-  "smart-vip": "standard",
-  "smart-mobile-restroom": "super-vip",
 };
 
 export function getProductEventPrice(productId: string) {
