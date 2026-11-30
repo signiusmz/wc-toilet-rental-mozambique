@@ -52,6 +52,9 @@ describe("Bilingual SEO for Mozambique & South Africa", () => {
     expect(serialized).toContain("Sandton");
     expect(serialized).toContain("Mozambique");
     expect(serialized).toContain("South Africa");
+    expect(serialized).toContain("info@wctoiletrental.com");
+    expect(serialized).not.toContain("obrasexpress.com");
+    expect(serialized).not.toContain("oex.co.mz");
     expect(serialized).not.toContain('"price"');
   });
 

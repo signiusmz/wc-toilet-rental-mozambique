@@ -18,7 +18,7 @@ export const OBRAS_EXPRESS_OFFICES: OfficeAddress[] = [
     role: { pt: "Sede — Moçambique", en: "Headquarters — Mozambique" },
     address: "Avenida de Moçambique n.º 1843, Bairro do Jardim, Prédio da EDM / PAEMO, Maputo",
     phones: ["+258 21 610 130", "+258 84 2828 600"],
-    email: "info@obrasexpress.com",
+    email: "info@wctoiletrental.com",
   },
   {
     id: "sandton",
@@ -27,7 +27,7 @@ export const OBRAS_EXPRESS_OFFICES: OfficeAddress[] = [
     role: { pt: "Escritório Regional — África do Sul", en: "Regional Office — South Africa" },
     address: "90 Rivonia Road, 2nd Floor, Webber Wentzel Building, Wakkermans Office Tower, Sandton 2097",
     phones: ["+27 63 595 792"],
-    email: "info@oex.co.mz",
+    email: "info@wctoiletrental.com",
   },
 ];
 
@@ -214,7 +214,7 @@ export const COPY = {
         },
         {
           q: "Como posso receber um orçamento rápido?",
-          a: "Ligue para +258 84 2828 600, envie email para info@obrasexpress.com ou mande mensagem directa no WhatsApp com a cidade, número de unidades e duração pretendida.",
+          a: "Ligue para +258 84 2828 600, envie email para info@wctoiletrental.com ou mande mensagem directa no WhatsApp com a cidade, número de unidades e duração pretendida.",
         },
       ],
     },
@@ -356,7 +356,7 @@ export const COPY = {
         },
         {
           q: "How can I get a fast quote?",
-          a: "Call +258 84 2828 600, email info@obrasexpress.com or message us directly on WhatsApp with your location, unit count and rental period.",
+          a: "Call +258 84 2828 600, email info@wctoiletrental.com or message us directly on WhatsApp with your location, unit count and rental period.",
         },
       ],
     },
