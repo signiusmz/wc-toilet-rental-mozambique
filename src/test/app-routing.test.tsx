@@ -22,4 +22,13 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/en");
   });
+
+  it("matches bilingual SEO category and product routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/categorias/sanitarios-portateis").at(-1)?.routeId).toBe("/categorias/$slug");
+    expect(router.matchRoutes("/en/categories/portable-toilets").at(-1)?.routeId).toBe("/en_/categories/$slug");
+    expect(router.matchRoutes("/produtos/sanitario-portatil-smart-vip").at(-1)?.routeId).toBe("/produtos/$slug");
+    expect(router.matchRoutes("/en/products/smart-vip-portable-toilet").at(-1)?.routeId).toBe("/en_/products/$slug");
+  });
 });

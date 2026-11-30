@@ -30,6 +30,7 @@ export type SectorId = "obras" | "projectos" | "eventos";
 
 export interface ProductItem {
   id: string;
+  slug: Record<Lang, string>;
   category: CategoryId;
   sectors: SectorId[];
   image: string;
@@ -41,6 +42,7 @@ export interface ProductItem {
 
 export interface CategoryMeta {
   id: CategoryId;
+  slug: Record<Lang, string>;
   image: string;
   title: Record<Lang, string>;
   subtitle: Record<Lang, string>;
@@ -56,6 +58,7 @@ export const MEDIA = {
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: "portable",
+    slug: { pt: "sanitarios-portateis", en: "portable-toilets" },
     image: catPortable.url,
     title: { pt: "Sanitários Portáteis", en: "Portable Toilets" },
     subtitle: {
@@ -69,6 +72,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: "smart",
+    slug: { pt: "unidades-smart", en: "smart-units" },
     image: catSmart.url,
     title: { pt: "Unidades SMART", en: "SMART Units" },
     subtitle: {
@@ -82,6 +86,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: "mobile",
+    slug: { pt: "solucoes-moveis", en: "mobile-solutions" },
     image: catMobile.url,
     title: { pt: "Soluções Móveis", en: "Mobile Solutions" },
     subtitle: {
@@ -95,6 +100,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: "accessories",
+    slug: { pt: "acessorios-higiene", en: "sanitation-accessories" },
     image: catAccessories.url,
     title: { pt: "Acessórios e Higiene", en: "Sanitation Accessories" },
     subtitle: {
@@ -111,6 +117,7 @@ export const CATEGORIES: CategoryMeta[] = [
 export const PRODUCTS: ProductItem[] = [
   {
     id: "smart-flush",
+    slug: { pt: "sanitario-portatil-smart-flush", en: "smart-flush-portable-toilet" },
     category: "portable",
     sectors: ["obras", "projectos", "eventos"],
     image: smartFlush.url,
@@ -135,6 +142,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "smart-non-flush",
+    slug: { pt: "sanitario-portatil-smart-non-flush", en: "smart-non-flush-portable-toilet" },
     category: "portable",
     sectors: ["obras", "projectos"],
     image: smartNonFlush.url,
@@ -159,6 +167,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "smart-vip",
+    slug: { pt: "sanitario-portatil-smart-vip", en: "smart-vip-portable-toilet" },
     category: "portable",
     sectors: ["eventos", "projectos"],
     image: smartVip.url,
@@ -183,6 +192,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "urinal-3station",
+    slug: { pt: "urinol-portatil-3-posicoes", en: "3-station-portable-urinal" },
     category: "portable",
     sectors: ["eventos", "obras"],
     image: urinal3Station.url,
@@ -207,6 +217,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "connect-a-loo",
+    slug: { pt: "smart-connect-a-loo", en: "smart-connect-a-loo" },
     category: "smart",
     sectors: ["projectos", "obras"],
     image: catPortable.url,
@@ -230,6 +241,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "connect-a-shower",
+    slug: { pt: "smart-connect-a-shower", en: "smart-connect-a-shower" },
     category: "smart",
     sectors: ["projectos", "obras", "eventos"],
     image: smartShower.url,
@@ -254,6 +266,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "bum-on-a-drum",
+    slug: { pt: "smart-bum-on-a-drum", en: "smart-bum-on-a-drum" },
     category: "smart",
     sectors: ["obras", "projectos"],
     image: smartBod.url,
@@ -277,6 +290,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "guard-hut",
+    slug: { pt: "guarita-smart", en: "smart-guard-hut" },
     category: "smart",
     sectors: ["obras", "projectos", "eventos"],
     image: smartGuardHut.url,
@@ -300,6 +314,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "plastic-mobile-toilet",
+    slug: { pt: "sanitarios-plasticos-sobre-reboque", en: "plastic-mobile-toilets-on-trailer" },
     category: "mobile",
     sectors: ["obras", "projectos", "eventos"],
     image: mobileOnTrailer.url,
@@ -324,6 +339,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "smart-mobile-restroom",
+    slug: { pt: "trailer-sanitario-smart-vip", en: "smart-mobile-restrooms" },
     category: "mobile",
     sectors: ["eventos", "projectos"],
     image: mobileRestroom.url,
@@ -348,6 +364,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "smart-mobile-kitchen",
+    slug: { pt: "cozinha-movel-smart", en: "smart-mobile-kitchens" },
     category: "mobile",
     sectors: ["eventos", "projectos"],
     image: mobileKitchen.url,
@@ -371,6 +388,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "custom-trailers",
+    slug: { pt: "reboques-sanitarios-a-medida", en: "custom-built-trailers" },
     category: "mobile",
     sectors: ["projectos", "obras", "eventos"],
     image: catMobile.url,
@@ -395,6 +413,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "sanitizer-dispensers",
+    slug: { pt: "dispensadores-alcool-gel-quimicos", en: "hand-sanitizer-dispensers-chemicals" },
     category: "accessories",
     sectors: ["obras", "projectos", "eventos"],
     image: catAccessories.url,
@@ -418,6 +437,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     id: "wipe-dispensers",
+    slug: { pt: "dispensadores-toalhetes-ambientadores", en: "wet-wipe-dispensers-air-fresheners" },
     category: "accessories",
     sectors: ["eventos", "projectos", "obras"],
     image: wipeDispenser.url,
@@ -440,3 +460,31 @@ export const PRODUCTS: ProductItem[] = [
     },
   },
 ];
+
+export function getCategoryPath(category: CategoryMeta, lang: Lang): string {
+  return lang === "pt"
+    ? `/categorias/${category.slug.pt}`
+    : `/en/categories/${category.slug.en}`;
+}
+
+export function getProductPath(product: ProductItem, lang: Lang): string {
+  return lang === "pt"
+    ? `/produtos/${product.slug.pt}`
+    : `/en/products/${product.slug.en}`;
+}
+
+export function findCategoryBySlug(lang: Lang, slug: string): CategoryMeta | undefined {
+  return CATEGORIES.find((cat) => cat.slug[lang] === slug);
+}
+
+export function findProductBySlug(lang: Lang, slug: string): ProductItem | undefined {
+  return PRODUCTS.find((item) => item.slug[lang] === slug);
+}
+
+export function getCategoryById(id: CategoryId): CategoryMeta | undefined {
+  return CATEGORIES.find((cat) => cat.id === id);
+}
+
+export function getProductsByCategory(id: CategoryId): ProductItem[] {
+  return PRODUCTS.filter((item) => item.category === id);
+}

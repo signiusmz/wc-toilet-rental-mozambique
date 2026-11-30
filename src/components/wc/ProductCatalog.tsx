@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,16 +25,23 @@ function ProductCard({
   const [showInside, setShowInside] = useState(false);
   const t = COPY[lang].catalog;
   const imageUrl = showInside && product.altImage ? product.altImage : product.image;
+  const isPt = lang === "pt";
 
   return (
     <article className="wc-product-card flex flex-col overflow-hidden rounded-md border border-border bg-card">
       <div className="relative flex aspect-[4/3] items-center justify-center bg-surface p-4">
-        <img
-          src={imageUrl}
-          alt={product.name[lang]}
-          loading="lazy"
-          className="h-full w-full object-contain"
-        />
+        <Link
+          to={isPt ? "/produtos/$slug" : "/en/products/$slug"}
+          params={{ slug: product.slug[lang] }}
+          className="flex h-full w-full items-center justify-center"
+        >
+          <img
+            src={imageUrl}
+            alt={product.name[lang]}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        </Link>
         {product.altImage && (
           <Button variant="ghost"
             type="button"
@@ -58,7 +66,15 @@ function ProductCard({
           ))}
         </div>
 
-        <h3 className="mt-3 font-display text-lg font-bold text-navy">{product.name[lang]}</h3>
+        <h3 className="mt-3 font-display text-lg font-bold text-navy">
+          <Link
+            to={isPt ? "/produtos/$slug" : "/en/products/$slug"}
+            params={{ slug: product.slug[lang] }}
+            className="hover:text-primary"
+          >
+            {product.name[lang]}
+          </Link>
+        </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
           {product.summary[lang]}
         </p>
@@ -72,7 +88,12 @@ function ProductCard({
           ))}
         </ul>
 
-        <div className="mt-5 pt-3">
+        <div className="mt-auto flex flex-col gap-2 pt-5">
+          <Button asChild variant="outline" className="w-full rounded-sm">
+            <Link to={isPt ? "/produtos/$slug" : "/en/products/$slug"} params={{ slug: product.slug[lang] }}>
+              {isPt ? "Ver detalhes" : "View details"}
+            </Link>
+          </Button>
           <Button asChild variant="default" className="w-full rounded-sm">
             <a
               href={buildProductWhatsAppUrl(product.name[lang], lang)}
@@ -111,11 +132,12 @@ export function ProductCatalog({ lang }: ProductCatalogProps) {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
+            const isPt = lang === "pt";
             return (
-              <Button variant="ghost"
+              <Link
                 key={cat.id}
-                type="button"
-                onClick={() => setSelectedCategory(isActive ? "all" : cat.id)}
+                to={isPt ? "/categorias/$slug" : "/en/categories/$slug"}
+                params={{ slug: cat.slug[lang] }}
                 className={`group flex h-auto flex-col items-start justify-start whitespace-normal rounded-md border p-4 text-left transition-colors ${
                   isActive
                     ? "border-primary bg-secondary/70"
@@ -129,14 +151,18 @@ export function ProductCatalog({ lang }: ProductCatalogProps) {
                     className="h-full w-full object-contain"
                   />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-bold text-navy">{cat.title[lang]}</h3>
+                <h3 className="mt-5 font-display text-lg font-bold text-navy group-hover:text-primary">{cat.title[lang]}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{cat.subtitle[lang]}</p>
                 <ul className="mt-4 space-y-1 text-xs font-medium text-foreground/80">
                   {cat.bullets[lang].map((b) => (
                     <li key={b}>• {b}</li>
                   ))}
                 </ul>
-              </Button>
+                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-xs font-semibold text-primary">
+                  {isPt ? "Explorar categoria" : "Explore category"}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
             );
           })}
         </div>

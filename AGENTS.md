@@ -31,5 +31,5 @@ use the editor.
 
 ## Project Architecture
 
-- **Bilingual SSR catalog (`/` PT, `/en` EN; `src/data/catalog.ts`, `src/data/content.ts`, `src/data/seo.ts`)**: Keep PT/EN copy, SEO metadata/JSON-LD, product records, `.asset.json` media pointers and Obras Express office addresses centralized in `src/data/` so both languages are crawlable routes and stay in sync.
+- **Bilingual SSR catalog (`/` PT, `/en` EN, `/categorias/$slug`, `/en/categories/$slug`, `/produtos/$slug`, `/en/products/$slug`; `src/data/catalog.ts`, `src/data/content.ts`, `src/data/seo.ts`, `src/data/catalog-seo.ts`)**: Keep PT/EN copy, slugs, SEO metadata/JSON-LD, product records, `.asset.json` media pointers and Obras Express office addresses centralized in `src/data/` so all home, category, and product pages are crawlable SSR routes that stay in sync.
 - Keep rental price records and eligibility in `src/data/content.ts`, rendered by a dedicated pricing section and verified with focused tests, so display and business rules share one source.
