@@ -4,6 +4,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lang } from "@/data/catalog";
 import { COPY } from "@/data/content";
+import logo from "@/assets/wc-toilet-rental-logo.png.asset.json";
 
 interface HeaderProps {
   lang: Lang;
@@ -25,25 +26,8 @@ export function Header({ lang }: HeaderProps) {
   return (
     <header className="relative z-40 border-b border-border bg-card">
       <div className="wc-container flex h-20 items-center justify-between gap-4">
-        <a href="#topo" className="flex items-center gap-3 focus-visible:outline-none">
-          <span
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-primary text-primary-foreground"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 36 36" className="h-7 w-7 fill-none">
-              <rect x="6" y="4" width="24" height="28" rx="4" stroke="currentColor" strokeWidth="2.6" />
-              <path d="M12 10h12v16H12z" className="fill-highlight/90" />
-              <circle cx="21" cy="18" r="1.5" className="fill-navy" />
-            </svg>
-          </span>
-          <span className="leading-tight">
-            <span className="block font-display text-sm font-bold text-navy sm:text-lg">
-              WC Toilet Rental
-            </span>
-            <span className="block text-xs font-medium text-muted-foreground">
-              Mozambique
-            </span>
-          </span>
+        <a href="#topo" className="flex shrink-0 items-center focus-visible:outline-hidden">
+          <img src={logo.url} alt="WC Toilet Rental Mozambique" width={1536} height={1024} className="h-16 w-auto" />
         </a>
 
         <nav className="hidden items-center gap-5 xl:flex" aria-label={lang === "pt" ? "Navegação principal" : "Main navigation"}>
