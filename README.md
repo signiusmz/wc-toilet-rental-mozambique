@@ -1,14 +1,16 @@
-# Welcome to your Lovable project
+# WC Toilet Rental Mozambique
+
+quero que na base das imagens, produtos e servicos existentes na pagina https://bloolooman.co.za/ facas uma pagina em pt e ingles da Empresa: WC Toilet Rental Mozambique com foco para obras, projectos e eventos com essas imagens e todos enderecos da empresa obrasexpress.com
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/5e6e78fa-cb3d-4a88-be04-f4f5a94bf155).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +22,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
