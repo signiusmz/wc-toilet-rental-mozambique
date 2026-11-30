@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project Architecture
+
+- **Bilingual single-page catalog (`src/data/catalog.ts`, `src/data/content.ts`)**: Keep PT/EN copy, product records, `.asset.json` media pointers and Obras Express office addresses centralized in `src/data/` so UI components stay presentation-focused and both languages stay in sync.
