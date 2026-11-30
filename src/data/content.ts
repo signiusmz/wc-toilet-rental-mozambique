@@ -100,7 +100,7 @@ export const COPY = {
       eyebrow: "WC Toilet Rental Mozambique · Grupo Obras Express",
       title: "WC Toilet Rental Mozambique",
       description:
-        "Sanitários portáteis e trailers VIP para obras, projectos e eventos. Equipamento, transporte e assistência adaptados à sua operação.",
+        "Aluguer de sanitários portáteis, WC químicos, unidades SMART e trailers VIP em Moçambique e África do Sul para obras, projectos e eventos.",
       primaryCta: "Ver Catálogo",
       secondaryCta: "Pedir Orçamento",
       slidePortable: "Cabines Portáteis",
@@ -170,7 +170,7 @@ export const COPY = {
       ],
       whyTitle: "Porquê Escolher a WC Toilet Rental Mozambique?",
       whyDesc:
-        "Combinamos equipamentos sanitários de padrão sul-africano comprovado com a logística, engenharia e presença nacional da Obras Express em Moçambique.",
+        "Combinamos equipamentos sanitários de padrão sul-africano comprovado com a logística, engenharia e escritórios da Obras Express em Maputo (Moçambique) e Sandton (África do Sul).",
       whyCta: "Falar com a Equipa",
       pillars: [
         {
@@ -182,23 +182,23 @@ export const COPY = {
           desc: "Planos flexíveis para aluguer diário, semanal ou anual, adaptados a obras, projectos e eventos.",
         },
         {
-          title: "Cobertura em Todo o País",
-          desc: "Operamos a partir de Maputo e Sandton com mobilização rápida para todas as províncias.",
+          title: "Moçambique e África do Sul",
+          desc: "Operamos a partir de Maputo e Sandton com mobilização rápida em todo o Moçambique e suporte regional na África do Sul.",
         },
       ],
-      coverageTitle: "Cobertura Nacional em Moçambique",
+      coverageTitle: "Presença em Moçambique e África do Sul",
     },
     faq: {
       heading: "Perguntas Frequentes",
-      sub: "Tudo o que precisa saber sobre o aluguer de sanitários portáteis e móveis.",
+      sub: "Tudo o que precisa saber sobre o aluguer de sanitários portáteis, WC químicos e trailers VIP em Moçambique e África do Sul.",
       items: [
         {
           q: "Que tipos de sanitários portáteis têm disponíveis para aluguer?",
           a: "Disponibilizamos cabines Smart Flush (descarga por recirculação), Smart Non-Flush para obras, Smart V.I.P. com lavatório e luz LED, Urinóis de 3 posições, Unidades SMART (duches, guaritas e ligação a esgoto) e Trailers Sanitários móveis.",
         },
         {
-          q: "Fazem entrega e manutenção fora de Maputo?",
-          a: "Sim. Mobilizamos equipas e equipamentos em Maputo, Matola, Beira, Nampula, Chimoio, Quelimane, Tete, Xai-Xai, Inhambane, Pemba e Lichinga.",
+          q: "Onde operam em Moçambique e na África do Sul?",
+          a: "Temos sede em Maputo e escritório regional em Sandton (África do Sul), com mobilização em Maputo, Matola, Beira, Nampula, Chimoio, Quelimane, Tete, Xai-Xai, Inhambane, Pemba e Lichinga.",
         },
         {
           q: "O aluguer inclui limpeza e químicos sanitários?",
@@ -242,7 +242,7 @@ export const COPY = {
       eyebrow: "WC Toilet Rental Mozambique · Obras Express Group",
       title: "WC Toilet Rental Mozambique",
       description:
-        "Portable toilets and VIP trailers for construction, projects and events. Equipment, transport and support tailored to your operation.",
+        "Portable & mobile toilet hire, SMART units and VIP restroom trailers across Mozambique and South Africa for construction sites, projects and corporate events.",
       primaryCta: "Explore Products",
       secondaryCta: "Request Quote",
       slidePortable: "Portable Cabins",
@@ -312,7 +312,7 @@ export const COPY = {
       ],
       whyTitle: "Why Choose WC Toilet Rental Mozambique?",
       whyDesc:
-        "We pair proven South African portable sanitation engineering with Obras Express's logistics, technical team and nationwide footprint across Mozambique.",
+        "We pair proven South African portable toilet hire standards with Obras Express logistics and offices in Maputo (Mozambique) and Sandton (South Africa).",
       whyCta: "Talk to Our Team",
       pillars: [
         {
@@ -324,23 +324,23 @@ export const COPY = {
           desc: "Flexible daily, weekly or multi-year packages for construction, projects and events.",
         },
         {
-          title: "Nationwide Coverage",
-          desc: "Operating from Maputo and Sandton with fast deployment to all provincial capitals.",
+          title: "Mozambique & South Africa",
+          desc: "Operating from Maputo and Sandton with nationwide deployment across Mozambique and regional support in South Africa.",
         },
       ],
-      coverageTitle: "Nationwide Coverage in Mozambique",
+      coverageTitle: "Presence in Mozambique & South Africa",
     },
     faq: {
       heading: "Frequently Asked Questions",
-      sub: "Key answers about renting portable toilets, SMART units and mobile restrooms in Mozambique.",
+      sub: "Key answers about portable & mobile toilet hire, SMART units and VIP trailers across Mozambique and South Africa.",
       items: [
         {
           q: "What portable toilets do you offer for rent?",
           a: "We rent Smart Flush (re-circulating flush), Smart Non-Flush for rugged sites, Smart V.I.P. units with basin and LED light, 3-Station Urinals, SMART modular units (showers, guard huts, sewer-connected loos) and SMART Mobile Restroom trailers.",
         },
         {
-          q: "Do you deliver and service outside Maputo?",
-          a: "Yes. We deploy and service units across Maputo, Matola, Beira, Nampula, Chimoio, Quelimane, Tete, Xai-Xai, Inhambane, Pemba and Lichinga.",
+          q: "Where do you operate in Mozambique and South Africa?",
+          a: "We operate from our Maputo headquarters and our Sandton regional office in South Africa, deploying across Maputo, Matola, Beira, Nampula, Chimoio, Quelimane, Tete, Xai-Xai, Inhambane, Pemba and Lichinga.",
         },
         {
           q: "Are cleaning and sanitation chemicals included?",

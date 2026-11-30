@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Lang } from "@/data/catalog";
@@ -6,10 +7,9 @@ import { COPY } from "@/data/content";
 
 interface HeaderProps {
   lang: Lang;
-  onLangChange: (lang: Lang) => void;
 }
 
-export function Header({ lang, onLangChange }: HeaderProps) {
+export function Header({ lang }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const t = COPY[lang];
 
@@ -65,30 +65,30 @@ export function Header({ lang, onLangChange }: HeaderProps) {
             aria-label="Idioma / Language"
           >
             <Button
+              asChild
               variant="ghost" size="sm"
-              type="button"
-              onClick={() => onLangChange("pt")}
-              aria-pressed={lang === "pt"}
               className={`px-2 py-1 transition-colors ${
                 lang === "pt"
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              PT
+              <Link to="/" hrefLang="pt-MZ" aria-current={lang === "pt" ? "page" : undefined}>
+                PT
+              </Link>
             </Button>
             <Button
+              asChild
               variant="ghost" size="sm"
-              type="button"
-              onClick={() => onLangChange("en")}
-              aria-pressed={lang === "en"}
               className={`px-2 py-1 transition-colors ${
                 lang === "en"
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              EN
+              <Link to="/en" hrefLang="en-ZA" aria-current={lang === "en" ? "page" : undefined}>
+                EN
+              </Link>
             </Button>
           </div>
 

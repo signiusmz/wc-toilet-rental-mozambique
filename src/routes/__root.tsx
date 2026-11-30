@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -79,19 +80,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "WC Toilet Rental Mozambique | Sanitários Portáteis e Móveis" },
-      {
-        name: "description",
-        content:
-          "Aluguer de sanitários portáteis, unidades SMART e trailers sanitários em Moçambique para obras, projectos e eventos.",
-      },
       { name: "author", content: "WC Toilet Rental Mozambique — Obras Express" },
-      { property: "og:title", content: "WC Toilet Rental Mozambique" },
-      {
-        property: "og:description",
-        content:
-          "Soluções sanitárias portáteis e móveis em Moçambique para obras, projectos e eventos.",
-      },
+      { property: "og:site_name", content: "WC Toilet Rental Mozambique — Obras Express" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -116,8 +106,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const htmlLang = pathname === "/en" || pathname.startsWith("/en/") ? "en-ZA" : "pt-MZ";
+
   return (
-    <html lang="pt">
+    <html lang={htmlLang}>
       <head>
         <HeadContent />
       </head>

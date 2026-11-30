@@ -31,5 +31,5 @@ use the editor.
 
 ## Project Architecture
 
-- **Bilingual single-page catalog (`src/data/catalog.ts`, `src/data/content.ts`)**: Keep PT/EN copy, product records, `.asset.json` media pointers and Obras Express office addresses centralized in `src/data/` so UI components stay presentation-focused and both languages stay in sync.
+- **Bilingual SSR catalog (`/` PT, `/en` EN; `src/data/catalog.ts`, `src/data/content.ts`, `src/data/seo.ts`)**: Keep PT/EN copy, SEO metadata/JSON-LD, product records, `.asset.json` media pointers and Obras Express office addresses centralized in `src/data/` so both languages are crawlable routes and stay in sync.
 - Keep rental price records and eligibility in `src/data/content.ts`, rendered by a dedicated pricing section and verified with focused tests, so display and business rules share one source.

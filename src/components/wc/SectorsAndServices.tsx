@@ -111,7 +111,11 @@ export function SectorsAndServices({ lang }: SectorsAndServicesProps) {
               <div className="flex justify-center lg:col-span-5">
                 <img
                   src={MEDIA.aboutTeam}
-                  alt="Equipa WC Toilet Rental Mozambique"
+                  alt={
+                    lang === "pt"
+                      ? "Equipa técnica da WC Toilet Rental Mozambique — Obras Express"
+                      : "WC Toilet Rental Mozambique & South Africa technical team — Obras Express"
+                  }
                   loading="lazy"
                   className="max-h-80 w-auto rounded-md object-contain"
                 />
@@ -134,6 +138,9 @@ export function SectorsAndServices({ lang }: SectorsAndServicesProps) {
                     {city}
                   </span>
                 ))}
+                <span className="rounded-sm border border-border bg-card px-3 py-1 text-xs font-semibold text-navy">
+                  {lang === "pt" ? "Sandton (África do Sul)" : "Sandton (South Africa)"}
+                </span>
               </div>
             </div>
           </div>

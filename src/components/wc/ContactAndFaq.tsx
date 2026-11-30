@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import {
   Accordion,
@@ -14,10 +15,9 @@ import {
 
 interface ContactAndFaqProps {
   lang: Lang;
-  onLangChange: (lang: Lang) => void;
 }
 
-export function ContactAndFaq({ lang, onLangChange }: ContactAndFaqProps) {
+export function ContactAndFaq({ lang }: ContactAndFaqProps) {
   const faq = COPY[lang].faq;
   const contact = COPY[lang].contact;
 
@@ -112,21 +112,23 @@ export function ContactAndFaq({ lang, onLangChange }: ContactAndFaqProps) {
             <p className="mt-1 text-xs text-navy-foreground/75">{contact.footerCopy}</p>
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <button
-              type="button"
-              onClick={() => onLangChange("pt")}
+            <Link
+              to="/"
+              hrefLang="pt-MZ"
+              aria-current={lang === "pt" ? "page" : undefined}
               className={`font-semibold ${lang === "pt" ? "text-highlight underline" : "text-navy-foreground/75 hover:text-navy-foreground"}`}
             >
               Português
-            </button>
+            </Link>
             <span className="text-navy-foreground/40">|</span>
-            <button
-              type="button"
-              onClick={() => onLangChange("en")}
+            <Link
+              to="/en"
+              hrefLang="en-ZA"
+              aria-current={lang === "en" ? "page" : undefined}
               className={`font-semibold ${lang === "en" ? "text-highlight underline" : "text-navy-foreground/75 hover:text-navy-foreground"}`}
             >
               English
-            </button>
+            </Link>
           </div>
         </div>
       </footer>
