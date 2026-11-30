@@ -4,7 +4,7 @@ import catMobile from "@/assets/cat-mobile.png.asset.json";
 import catAccessories from "@/assets/cat-accessories.png.asset.json";
 import heroMobileUnit from "@/assets/hero-mobile-unit.png.asset.json";
 import heroPortablePlastic from "@/assets/hero-portable-plastic.png.asset.json";
-import aboutTeam from "@/assets/about-team.webp.asset.json";
+import aboutTeam from "@/assets/about-team-technician.webp.asset.json";
 import smartFlush from "@/assets/smart-flush.png.asset.json";
 import smartFlushInside from "@/assets/smart-flush-inside.png.asset.json";
 import smartNonFlush from "@/assets/smart-non-flush.png.asset.json";
